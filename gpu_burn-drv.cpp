@@ -122,7 +122,7 @@ template <class T> class GPU_Test {
         checkError(cublasCreate(&d_cublas), "init");
 
         if (d_tensors)
-            checkError(cublasSetMathMode(d_cublas, CUBLAS_TENSOR_OP_MATH));
+            checkError(cublasSetMathMode(d_cublas, CUBLAS_TF32_TENSOR_OP_MATH));
 
         checkError(cuMemAllocHost((void **)&d_faultyElemsHost, sizeof(int)));
         d_error = 0;
